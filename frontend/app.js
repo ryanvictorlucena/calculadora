@@ -18,5 +18,26 @@ btnCalculo.addEventListener("click", async () => {
             resultado.textContent = "Digite os dois números";
             resultado.classList.add("erro");
             return;
+    }
+
+    try {
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({a, b, operacao})
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            resultado.textContent = data.erro || "Erro ao calcular";
+            resultado.classList.add("erro");
+            return;
         }
-})
+
+        resultado.textContent = `Resultado: ${data.resultado}`;
+    } catch (err) {
+        resultado.textContent = "Não foi possível conectar ao backend";
+        resultado.classList.add("erro");
+    }
+});
