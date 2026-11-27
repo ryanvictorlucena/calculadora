@@ -1,6 +1,7 @@
 package backend;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.OutputStream;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.util.Locale;
@@ -51,10 +52,10 @@ public class Main {
             String operacao = extractText(body, "operacao");
 
             double resultado = switch (operacao) {
-                case "soma" -> funcoes.soma(a, b);
-                case "subtracao" -> funcoes.subtracao(a, b);
-                case "multiplicacao" -> funcoes.multiplicacao(a, b);
-                case "divisao" -> funcoes.divisao(a, b);
+                case "soma" -> Funcoes.soma(a, b);
+                case "subtracao" -> Funcoes.subtracao(a, b);
+                case "multiplicacao" -> Funcoes.multiplicacao(a, b);
+                case "divisao" -> Funcoes.divisao(a, b);
                 default -> throw new IllegalArgumentException("Operação inválida: " + operacao);
             };
 
@@ -68,8 +69,12 @@ public class Main {
         }
     }
 
-    public static void enviarJson(HttpExchange exchange, int status, String json) {
-
+    public static void enviarJson(HttpExchange exchange, int status, String json) throws IOException {
+        byte[] bytes = json.getBytes(StandardCharsets.UTF_8);
+        exchange.sendResponseHeaders(status, bytes.length);
+        try (OutputStream os = exchange.getResponseBody()) {
+            os.write(bytes);
+        }
     }
 
     public static double extractNumber(String json, String key) {
@@ -80,16 +85,25 @@ public class Main {
         return Double.parseDouble(m.group(1));
     }
 
-    public static String extractText(String json, String operacao) {
-        
-        return "";
+    public static String extractText(String json, String key) {
+        Matcher m = Pattern.compile("\"" + key + "\"\\s*:\\s*\"([^\"]+)\"").matcher(json);
+        if (!m.find()) {
+            throw new IllegalArgumentException("Campo númerico ausente ou inválido: " + key);
+        }
+        return m.group(1);
     }
 
-    public static double formatNumber(double resultado) {
-        return -1;
+    public static String formatNumber(double value) {
+        if (value == Math.rint(value) && !Double.isInfinite(value)) {
+            return Long.toString((long) value);
+        }
+        return Double.toString(value);
     }
 
-    public static String escaparJson(String a) {
-        return "";
+    public static String escaparJson(String text) {
+        if (text == null) {
+            return "ERRO";
+        }
+        return text.replace("\\", "\\\\").replace("\"", "\\\"");
     }
 }
