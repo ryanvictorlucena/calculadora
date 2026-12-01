@@ -1,5 +1,4 @@
 package backend;
-
 public class Funcoes {
 
     public static double soma(double a, double b) {

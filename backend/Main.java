@@ -14,19 +14,19 @@ import com.sun.net.httpserver.HttpServer;
 
 public class Main {
     public static void main(String[] args) throws IOException {
-        HttpServer server = HttpServer.create(new InetSocketAddress(8080), 0);
+        HttpServer server = HttpServer.create(new InetSocketAddress(8081), 0);
         Funcoes funcoes = new Funcoes();
-        server.createContext("api/calcular",  exchange -> handleCalcular(exchange, funcoes));
+        server.createContext("/api/calcular",  exchange -> handleCalcular(exchange, funcoes));
         server.setExecutor(null);
         server.start();
-        System.out.println("Servidor rodando em http://localhost:8080/api/calcular");
+        System.out.println("Servidor rodando em http://localhost:8081/api/calcular");
     }
 
     public static void handleCalcular(HttpExchange exchange, Funcoes funcoes) throws IOException {
         Headers responseHeaders = exchange.getResponseHeaders();
         responseHeaders.set("Access-Control-Allow-Origin", "*");
-        responseHeaders.set("Access-Control-Allow-Origin", "POST, OPTIONS");
-        responseHeaders.set("Access-Control-Allow-Origin", "Content-Type");
+        responseHeaders.set("Access-Control-Allow-Methods", "POST, OPTIONS");
+        responseHeaders.set("Access-Control-Allow-Headers", "Content-Type");
         responseHeaders.set("Content-Type", "application/json; charset=UTF-8"); 
 
         String method = exchange.getRequestMethod();
@@ -78,7 +78,7 @@ public class Main {
     }
 
     public static double extractNumber(String json, String key) {
-        Matcher m = Pattern.compile("\"" + key + "\"\\a*:\\s*(-?\\d+(?:\\.\\d+)?)").matcher(json);
+        Matcher m = Pattern.compile("\"" + key + "\"\\s*:\\s*(-?\\d+(?:\\.\\d+)?)").matcher(json);
         if (!m.find()) {
             throw new IllegalArgumentException("Campo númerico ausente ou inválido: " + key);
         }

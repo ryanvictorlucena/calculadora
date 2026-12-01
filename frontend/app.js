@@ -4,7 +4,7 @@ const selectOperacao = document.getElementById("operacao");
 const btnCalculo = document.getElementById("btnCalculo");
 const resultado = document.getElementById("resultado");
 
-const API_URL = "http://localhost:8080/api/calcular";
+const API_URL = "http://localhost:8081/api/calcular";
 
 btnCalculo.addEventListener("click", async () => {
     const a = Number(inputA.value);
