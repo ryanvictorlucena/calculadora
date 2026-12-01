@@ -1,10 +1,2 @@
-# Arquivos compilados
-out/
-target/
 
-#Arquivos java
-*.class
-
-#Configurações de IDE
-.vscode/
-.idea/
+**/*
