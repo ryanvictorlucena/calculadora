@@ -8,3 +8,6 @@ target/
 # Configurações de IDE
 .vscode/
 .idea/
+
+# Arquivos de modernizacao do GitHub
+.github/modernize/
