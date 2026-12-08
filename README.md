@@ -4,12 +4,12 @@ Pequeno projeto de uma calculadora em java com uma interface para interação do
 
 ## Para executar
 
-### Compila backend
+### Compilar backend
 
     javac -d out backend\Main.java
     backend\Funcoes.java
     
-### Inicia ambiente
+### Iniciar ambiente
 
     java -cp out backend.Main
 
